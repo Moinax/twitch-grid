@@ -139,7 +139,7 @@ TWITCH_SEARCH_CLIENT_ID=your-confidential-client-id
 TWITCH_SEARCH_CLIENT_SECRET=your-confidential-client-secret
 ```
 
-The secret and app token stay on the server. The public login client ID remains separate. Restart local development after changing environment variables, and redeploy after changing Vercel configuration.
+The secret and app token stay on the server. The public login client ID remains separate. Restart local development after changing environment variables.
 
 `GET /api/search?q=…` accepts 2 to 100 characters. It checks exact usernames with Get Users so channels omitted by Search Channels remain discoverable, then verifies live status with Get Streams. Repeated `login` parameters refresh up to 100 channels in one request. A `collaboration` parameter retrieves shared-chat participants.
 

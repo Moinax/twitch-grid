@@ -16,7 +16,6 @@ async function setup(page, connected = false, landing = false) {
     return route.fulfill({json:{data:[{broadcaster_login:login,display_name:login,is_live:true,game_name:'',thumbnail_url:''}]}});
   });
   await page.route('**/config.json', r => r.fulfill({ json: { twitchClientId: connected ? 'test-client' : '' } }));
-  await page.route('**/_vercel/**', r => r.fulfill({ body: '' }));
   await page.route('https://fonts.googleapis.com/**', r => r.fulfill({ body: '' }));
   return errors;
 }

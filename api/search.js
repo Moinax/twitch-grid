@@ -111,8 +111,7 @@ module.exports = async function search(req, res) {
   const names = [...new Set(logins)].sort();
   const key = collaborative ? 'collaboration:' + collaborationLogin : exact ? 'logins:' + names.join(',') : 'query:' + query.toLowerCase(), now = Date.now();
   const respond = data => {
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60');
-    res.setHeader('Vercel-CDN-Cache-Control', 'max-age=60');
+    res.setHeader('Cache-Control', 'public, max-age=0');
     return res.status(200).json(data);
   };
   if (cache.get(key)?.expiresAt > now) return respond(cache.get(key).data);
