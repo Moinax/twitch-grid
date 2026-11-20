@@ -70,7 +70,7 @@ The grid selector opens saved layouts. Save as creates a named copy without inte
 
 The connected mode also has a locked Live follows grid. New live follows join automatically and start playing unless the viewer has saved an explicit pause choice. A channel that ends leaves after a minute. Order, sound, volume, and pause settings survive reloads.
 
-Locking a grid prevents additions and keeps offline tiles in place. A clear button empties the current grid; it stays disabled while the grid is locked, on Live follows, and on an empty grid. The collapsed sidebar retains grid, clear and lock controls, playback and sound controls, the avatar rail, and account links. A highlighted avatar identifies a channel already in the grid; offline avatars are dimmed.
+Locking a grid prevents additions. A clear button empties the current grid; it stays disabled while the grid is locked, on Live follows, and on an empty grid. The collapsed sidebar retains grid, clear and lock controls, playback and sound controls, the avatar rail, and account links. A highlighted avatar identifies a channel already in the grid; offline avatars are dimmed.
 
 ## Custom player
 
@@ -122,7 +122,7 @@ With the custom player, hovering a live channel opens a still preview after a sh
 
 A favorite or follow transitioning from offline to live triggers an in-page notification. Clicking it adds the stream with the grid's pause state, muted and without spotlight. On the Live follows grid, which takes the stream on its own, the notification says so and clicking it brings the stream into the spotlight. Initial live channels do not trigger notifications. Notifications disappear when dismissed, after 30 seconds untouched, when the channel goes offline or leaves the list, when another grid opens, or when the account disconnects.
 
-A playing channel that ends is removed after one minute unless it is spotlighted or the grid is locked. Returning live during that minute cancels removal. Channels initially added offline stay in place and wait for their stream.
+On the Live follows grid, a playing channel that ends is removed after one minute; returning live during that minute cancels removal. Other grids keep offline tiles in place.
 
 Collaboration indicators use Twitch shared-chat sessions in both account modes. The menu lists participants and can add one or all live participants absent from the grid. Existing players and audio choices remain intact. A separate action creates a named, locked grid with all live participants at equal size and only the source channel audible. Collaborations without shared chat cannot be detected. Results are cached for one minute; failed lookups hide indicators until a later successful refresh.
 

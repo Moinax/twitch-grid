@@ -340,6 +340,13 @@ body.dragging .tile.dragged .bar {
   @apply overflow-hidden text-ellipsis;
   @apply whitespace-nowrap font-bold;
 }
+.tile .bar b a {
+  color: inherit;
+  text-decoration: none;
+}
+.tile .bar b a:hover {
+  text-decoration: underline;
+}
 .tile .bar span {
   color: var(--dim);
   font-variant-numeric: tabular-nums;

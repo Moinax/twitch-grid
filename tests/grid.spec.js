@@ -2249,30 +2249,16 @@ test('a pause right after our own unmute counts as blocked playback, never as a 
   expect(errors).toEqual([]);
 });
 
-test('a stream that ends takes its tile away after a minute unless pinned, locked or back online', async ({ page }) => {
+test('a saved grid keeps the tiles of streams that end, and the header links to the channel', async ({ page }) => {
   const errors = await setup(page); await page.clock.install();
-  await page.setViewportSize({width:2560,height:1440});
-  await page.addInitScript(() => localStorage.setItem('tg.layout.guest', JSON.stringify({ order: ['one', 'two', 'three', 'four'], focused: 'one' })));
+  await page.addInitScript(() => localStorage.setItem('tg.layout.guest', JSON.stringify({ order: ['one', 'two'] })));
   await page.goto('/'); await page.clock.runFor(1000);
-  await expect(page.locator('#grid .tile')).toHaveCount(4);
-  expect(await page.evaluate(() => [...tiles.values()].every(t => t.wasOnline))).toBe(true);
+  await expect(page.locator('#grid .tile')).toHaveCount(2);
+  await expect(page.locator('#grid [data-login="one"] .bar b a')).toHaveAttribute('href', 'https://www.twitch.tv/one');
   await page.evaluate(() => { refreshInFlight = true; });   // the player events drive this test, not the status polling
-  await page.evaluate(() => { for (const login of ['one', 'two', 'three', 'four']) tiles.get(login).player.emit('offline'); });
-  await page.clock.runFor(30000);
-  await page.evaluate(() => { const t=tiles.get('three');updateTileInfo(t,{...t.channel,online:true});sync(t); });
-  await page.clock.runFor(31000);
-  await expect(page.locator('#grid .tile')).toHaveCount(2);   // two and four are gone; the spotlight one stays, three came back
-  expect(await page.evaluate(() => order)).toEqual(['one', 'three']);
-  await expect(page.locator('#notice')).toContainText('four');
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('tg.layout.guest')).order)).toEqual(['one', 'three']);
-  await page.locator('#grid-lock').click();
-  await page.evaluate(() => { const t=tiles.get('three');updateTileInfo(t,{...t.channel,online:false});sync(t); });
+  await page.evaluate(() => { for (const login of ['one', 'two']) tiles.get(login).player.emit('offline'); });
   await page.clock.runFor(61000);
-  await expect(page.locator('#grid .tile')).toHaveCount(2);   // a locked grid keeps its tiles
-  await page.locator('#grid-lock').click();
-  await page.evaluate(() => { const t=tiles.get('three');updateTileInfo(t,{...t.channel,online:false});sync(t); });   // unlocked: the next offline signal starts a new minute
-  await page.clock.runFor(61000);
-  await expect(page.locator('#grid .tile')).toHaveCount(1);
+  await expect(page.locator('#grid .tile')).toHaveCount(2);   // only the Live follows grid drops offline tiles
   expect(errors).toEqual([]);
 });
 test('wide enough videos get the full player and wide enough tiles the chat, with a margin and a settle delay on resizes', async ({ page }) => {
@@ -2361,6 +2347,7 @@ test('live follows grid locks membership, plays at nine and removes offline tile
   await page.evaluate(() => {
     lastLiveStatus.set('live0',false); updateLiveNotifications(follows);
     const t=tiles.get('live0'); t.channel.online=false; trackOnline(t,false);
+    const back=tiles.get('live1'); trackOnline(back,false); trackOnline(back,true);   // back online within the minute: it stays
   });
   await expect(page.locator('.live-notification small')).toHaveText('Ajouté à la grille');   // the grid took the stream, the toast says so
   // Keep network polling from replacing the fixture during the grace period.

@@ -390,10 +390,10 @@ export const translations: Record<string, [string, string]> = {
     "Twitch, zonder te jongleren met tabbladen",
   ],
   "Tes directs d’abord": ["Live channels first", "Live kanalen eerst"],
-  "Les chaînes en direct passent en tête de liste, statut vérifié toutes les 30 secondes. Un clic, et le stream rejoint la grille ; un stream terminé la quitte tout seul après une minute.":
+  "Les chaînes en direct passent en tête de liste, statut vérifié toutes les 30 secondes. Un clic, et le stream rejoint la grille.":
     [
-      "Live channels move to the top of the list, with their status checked every 30 seconds. One click adds the stream to the grid; a stream that ends leaves it by itself after a minute.",
-      "Live kanalen staan bovenaan de lijst, met een statuscontrole elke 30 seconden. Eén klik zet de stream in het raster; een afgelopen stream verlaat het vanzelf na een minuut.",
+      "Live channels move to the top of the list, with their status checked every 30 seconds. One click adds the stream to the grid.",
+      "Live kanalen staan bovenaan de lijst, met een statuscontrole elke 30 seconden. Eén klik zet de stream in het raster.",
     ],
   "Le son suit ta souris": [
     "The sound follows your mouse",
@@ -431,10 +431,10 @@ export const translations: Record<string, [string, string]> = {
       "Every feature exists for a real situation: an evening with several streams, a tournament, a stream running while you work.",
       "Elke functie bestaat voor een concrete situatie: een avond met meerdere streams, een toernooi, een stream op de achtergrond tijdens het werk.",
     ],
-  "Connecte Twitch : tes chaînes suivies apparaissent, directs en premier, rafraîchies toutes les 30 secondes. La grille Follows en direct accueille chaque nouveau direct toute seule.":
+  "Connecte Twitch : tes chaînes suivies apparaissent, directs en premier, rafraîchies toutes les 30 secondes. La grille Follows en direct accueille chaque nouveau direct toute seule, et un stream terminé la quitte après une minute.":
     [
-      "Connect Twitch: the channels you follow appear, live ones first, refreshed every 30 seconds. The Live follows grid takes in every new live stream on its own.",
-      "Verbind Twitch: je gevolgde kanalen verschijnen, live eerst, elke 30 seconden vernieuwd. Het raster Live follows neemt elke nieuwe livestream vanzelf op.",
+      "Connect Twitch: the channels you follow appear, live ones first, refreshed every 30 seconds. The Live follows grid takes in every new live stream on its own, and a stream that ends leaves it after a minute.",
+      "Verbind Twitch: je gevolgde kanalen verschijnen, live eerst, elke 30 seconden vernieuwd. Het raster Live follows neemt elke nieuwe livestream vanzelf op, en een afgelopen stream verlaat het na een minuut.",
     ],
   "Favoris sans compte": [
     "Favorites without an account",
@@ -493,10 +493,10 @@ export const translations: Record<string, [string, string]> = {
       "The chat opens next to any tile wide enough: auto, top, bottom, left or right. Drag its handle to resize it; position and size are remembered per stream.",
       "De chat opent naast elke tegel die breed genoeg is: auto, boven, onder, links of rechts. Sleep de greep om de grootte aan te passen; positie en grootte worden per stream onthouden.",
     ],
-  "Verrouille la grille pour qu’aucun stream ne s’ajoute par erreur, ou vide-la d’un bouton. Un stream terminé quitte la grille après une minute.":
+  "Verrouille la grille pour qu’aucun stream ne s’ajoute par erreur, ou vide-la d’un bouton.":
     [
-      "Lock the grid so no stream joins by accident, or clear it with one button. A stream that ends leaves the grid after a minute.",
-      "Vergrendel het raster zodat geen stream per ongeluk wordt toegevoegd, of maak het leeg met één knop. Een afgelopen stream verlaat het raster na een minuut.",
+      "Lock the grid so no stream joins by accident, or clear it with one button.",
+      "Vergrendel het raster zodat geen stream per ongeluk wordt toegevoegd, of maak het leeg met één knop.",
     ],
   Agrandir: ["Enlarge", "Vergroten"],
   "Étends le stream en spotlight à toute la fenêtre du navigateur, ou double-clique une vidéo pour la mettre en plein écran. Échap pour revenir.":

@@ -924,8 +924,8 @@ export function startWorkspace(
     renderList();
   }
 
-  // A stream that ends leaves its tile a minute to come back; then the tile goes, unless it is the spotlight or the grid is locked.
-  // Only a tile seen live can go: a channel added while offline waits for its stream.
+  // On the Live follows grid, a stream that ends leaves its tile a minute to come back; then the tile goes. Other grids
+  // keep their offline tiles. Only a tile seen live can go: a channel added while offline waits for its stream.
   function trackOnline(t: Tile, online: boolean) {
     if (online) {
       t.wasOnline = true;
@@ -933,19 +933,11 @@ export function startWorkspace(
       t.offlineTimer = null;
       return;
     }
-    if (!t.wasOnline || t.offlineTimer) return;
+    if (!t.wasOnline || t.offlineTimer || !isLiveGrid()) return;
     t.offlineTimer = setTimeout(() => {
       t.offlineTimer = null;
       const login = t.el.dataset.login!;
-      if (!tiles.has(login) || (!isLiveGrid() && (locked || focused === login)))
-        return;
-      if (
-        !isLiveGrid() &&
-        !t.el.classList.contains("offline") &&
-        t.ready &&
-        t.player!.getPlayerState().playback === "Playing"
-      )
-        return; // a stale status against a player that plays
+      if (!tiles.has(login) || !isLiveGrid()) return;
       remove(login, true, true);
       save();
       notice(
@@ -1048,6 +1040,7 @@ export function startWorkspace(
     views.render(
       el,
       <StreamTile
+        login={s.twitch}
         display={s.display}
         onSpotlight={() => focus(s.twitch)}
         onExpand={() => setExpanded(expanded === s.twitch ? null : s.twitch)}

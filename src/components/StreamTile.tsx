@@ -10,6 +10,7 @@ const TILE_POSITIONS: [ChatPosition, string, number[] | null][] = [
   ["bottom", "Bottom", [0, 16, 36, 8]],
 ];
 interface Props {
+  login: string;
   display: string;
   onSpotlight: () => void;
   onExpand: () => void;
@@ -33,6 +34,7 @@ interface Props {
 }
 
 export function StreamTile({
+  login,
   display,
   onSpotlight,
   onExpand,
@@ -63,7 +65,16 @@ export function StreamTile({
         onLostPointerCapture={onLostPointerCapture}
       >
         <img className="stream-avatar" alt="" draggable={false} />
-        <b>{display}</b>
+        <b>
+          <a
+            href={`https://www.twitch.tv/${login}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            draggable={false}
+          >
+            {display}
+          </a>
+        </b>
         <span className="playback-status" role="status" />
         <div className="stream-info" hidden>
           <span className="stream-category"></span>

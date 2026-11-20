@@ -112,8 +112,7 @@ export function Landing({ actions }: { actions: WorkspaceActions }) {
                 <p data-i18n="">
                   Les chaînes en direct passent en tête de liste, statut vérifié
                   toutes les 30 secondes. Un clic, et le stream rejoint la
-                  grille ; un stream terminé la quitte tout seul après une
-                  minute.
+                  grille.
                 </p>
               </article>
               <article className="card">
@@ -209,7 +208,8 @@ export function Landing({ actions }: { actions: WorkspaceActions }) {
                 <p data-i18n="">
                   Connecte Twitch : tes chaînes suivies apparaissent, directs en
                   premier, rafraîchies toutes les 30 secondes. La grille Follows
-                  en direct accueille chaque nouveau direct toute seule.
+                  en direct accueille chaque nouveau direct toute seule, et un
+                  stream terminé la quitte après une minute.
                 </p>
               </article>
               <article className="card">
@@ -444,8 +444,7 @@ export function Landing({ actions }: { actions: WorkspaceActions }) {
                 <h3 data-i18n="">Grille verrouillée</h3>
                 <p data-i18n="">
                   Verrouille la grille pour qu’aucun stream ne s’ajoute par
-                  erreur, ou vide-la d’un bouton. Un stream terminé quitte la
-                  grille après une minute.
+                  erreur, ou vide-la d’un bouton.
                 </p>
               </article>
               <article className="card">
