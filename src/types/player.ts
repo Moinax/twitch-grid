@@ -86,6 +86,7 @@ export interface Tile {
   nudgedAt?: number;
   playbackBlocked?: boolean;
   playbackError?: boolean;
+  stuck?: number;
   previewing?: boolean;
   quality?: string;
   playerMode?: "custom" | "embed";

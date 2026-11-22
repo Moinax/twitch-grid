@@ -776,7 +776,10 @@ export function startWorkspace(
         t.playbackError ||
         Date.now() - (t.readyAt || Date.now()) > 8000);
     t.el.classList.toggle("stalled", stalled);
-    if (playing) t.hasPlayed = true;
+    if (playing) {
+      t.hasPlayed = true;
+      t.stuck = 0;
+    }
     const pauseOverlay =
       (t.playerMode ?? preferences.player) === "custom" &&
       paused &&
@@ -3225,7 +3228,25 @@ export function startWorkspace(
       if (connected || $("#notice").textContent === tr(statusUnavailable))
         notice();
       for (const [login, t] of tiles)
-        if (logins.includes(login)) updateTileInfo(t, update(t.channel));
+        if (logins.includes(login)) {
+          // A live channel whose tile wants to play yet has not for two refreshes in a row gets a fresh player: after a
+          // night in a hidden tab or a sleep, a player holds on to a dead connection, or failed, and never comes back
+          // on its own. Playing resets the count (mark).
+          t.stuck =
+            live.has(login) &&
+            wantsPlayback(t) &&
+            !t.playbackBlocked &&
+            !inFullscreen(t) &&
+            !(t.ready && t.player!.getPlayerState().playback === "Playing")
+              ? (t.stuck || 0) + 1
+              : 0;
+          if (t.stuck >= 2) {
+            t.stuck = 0;
+            releasePlayer(t);
+            sync(t);
+          }
+          updateTileInfo(t, update(t.channel));
+        }
       syncLiveGrid();
       updateLiveNotifications(connected ? follows : favorites);
       refreshCollaborations();

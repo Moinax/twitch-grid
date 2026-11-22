@@ -1024,3 +1024,33 @@ test.describe("fullscreen touch interactions", () => {
     expect(errors).toEqual([]);
   });
 });
+// A stream that drops for longer than the player's grace, while the status still says live, leaves a failed player:
+// two status refreshes later the tile mounts a fresh one instead of keeping its error for good.
+test("a failed player retries once the status refreshes still find the channel live", async ({
+  page,
+}) => {
+  const errors = await setup(page, "custom", true);
+  await expect
+    .poll(() => page.evaluate(() => !!tiles.get("example")?.playbackError), {
+      timeout: 20000,
+    })
+    .toBe(true);
+  await page.route("**/api/stream?**", (route) =>
+    route.fulfill({
+      contentType: "application/vnd.apple.mpegurl",
+      body: "#EXTM3U\n#EXT-X-TARGETDURATION:20\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:20,\nhttp://localhost:8767/test-media.ts\n#EXT-X-ENDLIST\n",
+    }),
+  );
+  for (let i = 0; i < 2; i++) {
+    await expect.poll(() => page.evaluate(() => refreshInFlight)).toBe(false);
+    await page.evaluate(() => refresh());
+  }
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => tiles.get("example").player?.getPlayerState().playback,
+      ),
+    )
+    .toBe("Playing");
+  expect(errors).toEqual([]);
+});

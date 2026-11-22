@@ -3318,11 +3318,11 @@ test('watch time only accrues while a tile actually plays', async ({ page }) => 
   await page.clock.runFor(60_000);
   await expect.poll(score).toBeGreaterThan(0);
   const played = await score();
-  // A player that stalls or is blocked reports Paused while the app still intends to play: no credit either.
-  await page.evaluate(() => { tiles.get('alpha').player.paused = true; });
+  // A blocked player reports Paused while the app still intends to play: no credit either. Blocked, it is not remounted.
+  await page.evaluate(() => { const t = tiles.get('alpha'); t.player.paused = true; t.playbackBlocked = true; });
   await page.clock.runFor(120_000);
   expect(await score()).toBe(played);
-  await page.evaluate(() => { tiles.get('alpha').player.paused = false; });
+  await page.evaluate(() => { const t = tiles.get('alpha'); t.player.paused = false; t.playbackBlocked = false; });
   await page.locator('#playall').click(); // global pause leaves t.paused untouched, so the tile must stop earning
   await page.clock.runFor(180_000);
   expect(await score()).toBe(played);
@@ -3409,5 +3409,21 @@ test('the sidebar spotlights a stream: a lone tile gives its place, a grid keeps
   expect(await page.evaluate(() => ({ focused, count: tiles.size }))).toEqual({ focused: 'three', count: 3 });
   await expect(page.locator('#list [data-login="one"] .spotlight')).toBeHidden();
   await expect(row.locator('.spotlight')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+// After a night in a hidden tab or a sleep, a player can hold on to a dead connection: still mounted, never playing again.
+// A live channel whose tile stays that way across two status refreshes gets a fresh player.
+test('a player that stopped playing a live channel is remounted on the second refresh', async ({ page }) => {
+  const errors = await setup(page);
+  await page.addInitScript(() => localStorage.setItem('tg.layout.guest', JSON.stringify({ order: ['one'] })));
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(() => tiles.get('one').player?.getPlayerState().playback)).toBe('Playing');
+  await page.evaluate(() => { const p = window.deadPlayer = tiles.get('one').player; p.paused = true; p.play = p.pause = () => {}; });
+  await expect.poll(() => page.evaluate(() => refreshInFlight)).toBe(false);
+  await page.evaluate(() => refresh());
+  await expect.poll(() => page.evaluate(() => refreshInFlight)).toBe(false);
+  expect(await page.evaluate(() => tiles.get('one').player === window.deadPlayer)).toBe(true);
+  await page.evaluate(() => refresh());
+  await expect.poll(() => page.evaluate(() => { const p = tiles.get('one').player; return !!p && p !== window.deadPlayer && p.getPlayerState().playback; })).toBe('Playing');
   expect(errors).toEqual([]);
 });
