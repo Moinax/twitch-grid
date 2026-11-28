@@ -1105,8 +1105,14 @@ export function startWorkspace(
         onTileMenu={(menu) => {
           if (menu.open) closeTileMenus(false, menu);
         }}
-        onTilesPosition={(position) => actions.setSpotlightTiles?.(position)}
-        onTilesSizeReset={resetTilesSize}
+        onTilesPosition={(position) => {
+          actions.setSpotlightTiles?.(position);
+          closeTileMenus(true);
+        }}
+        onTilesSizeReset={() => {
+          resetTilesSize();
+          closeTileMenus(true);
+        }}
         onVolumeEnter={() => {
           bar.draggable = false;
         }}

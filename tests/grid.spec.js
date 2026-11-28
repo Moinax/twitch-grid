@@ -697,6 +697,7 @@ test('the spotlight menu docks the small tiles on any side and Auto restores the
   await expect(big.locator('[data-tiles-position="auto"]')).toHaveAttribute('aria-pressed', 'true');
   for (const position of ['top', 'left', 'right', 'bottom']) {
     await big.locator(`[data-tiles-position="${position}"]`).click();
+    await expect(big.locator('.tiles-menu')).toBeHidden(); // picking a side closes the menu
     await expect(big.locator(`[data-tiles-position="${position}"]`)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#grid')).toHaveAttribute('data-tiles-side', position);
     const a = await big.boundingBox(), b = await small.boundingBox();
@@ -706,7 +707,6 @@ test('the spotlight menu docks the small tiles on any side and Auto restores the
     if (position === 'right') expect(b.x).toBeGreaterThanOrEqual(a.x + a.width - 1);
     expect((await storedPreferences(page)).spotlightTiles).toBe(position);
     // the divider must not count as covering a video, or Twitch's embed reports it as obscured
-    await big.locator('.tiles-options summary').click();
     await page.mouse.move(0, 0);
     const visible = await page.evaluate(() => Promise.all([...document.querySelectorAll('#grid iframe')].map(frame => new Promise(resolve => {
       const observer = new IntersectionObserver(([entry]) => { observer.disconnect(); resolve(entry.isVisible); }, { threshold: 1, trackVisibility: true, delay: 100 });
@@ -720,6 +720,9 @@ test('the spotlight menu docks the small tiles on any side and Auto restores the
   expect(await big.boundingBox()).toEqual(autoBox);
   expect(await page.evaluate(() => tiles.get('one').player === window.spotlightPlayer)).toBe(true);
   expect((await storedPreferences(page)).spotlightTiles).toBe('auto');
+  await expect(big.locator('.tiles-menu')).toBeHidden();
+  await expect(big.locator('.tiles-options summary')).toBeFocused();
+  await big.locator('.tiles-options summary').click();
   await page.keyboard.press('Escape');
   await expect(big.locator('.tiles-menu')).toBeHidden();
   expect(errors).toEqual([]);
@@ -826,7 +829,8 @@ test('the divider snaps under the pointer only, and a click leaves Auto alone', 
   const big = page.locator('#grid .tile.big');
   await big.locator('.tiles-options summary').click();
   await big.locator('.tiles-size-reset').click();
-  await expect(big.locator('.tiles-size-reset')).toBeHidden();
+  await expect(big.locator('.tiles-menu')).toBeHidden();
+  await expect(big.locator('.tiles-size-reset')).toHaveAttribute('hidden', '');
   const stored = await storedPreferences(page);
   expect(stored.spotlightTilesSize.vertical).toBeUndefined();
   expect(stored.spotlightTiles).toBe('bottom');
